@@ -1,0 +1,14 @@
+Code,Access_to_basic_amenities,Occupied_private_dwellings
+00,None of these,0.00039757997770132085
+01,Cooking facilities,0.14351069675392336
+02,Tap water that is safe to drink,0.14053896454783613
+03,Kitchen sink,0.14364521843813485
+04,Refrigerator,0.14056717990109235
+05,Bath or shower,0.1437062092017392
+06,Toilet,0.1437603598797057
+07,Electricity supply,0.14268048135962663
+77,Response unidentifiable,0.0
+99,Not stated,0.012428150600445517
+TotalStated,Total stated,0.14517198255322156
+TotalResponses,Total responses,1.0
+Total,Total,0.15794128242485597

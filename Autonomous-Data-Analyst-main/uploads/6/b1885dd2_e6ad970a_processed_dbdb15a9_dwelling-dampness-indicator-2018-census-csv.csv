@@ -1,0 +1,9 @@
+Code,Dwelling_dampness_indicator,Occupied_private_dwellings
+1,Always damp,0.0252915021635878
+2,Sometimes damp,0.1636040661370073
+3,Not damp,0.6980256020045457
+4,Don't know,0.0266147477799982
+7,Response unidentifiable,0.0
+9,Not stated,0.0789705040789542
+TotalStated,Total stated,0.8899178793409407
+Total,Total,1.0

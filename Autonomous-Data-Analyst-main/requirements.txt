@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pandas
+numpy
+python-dotenv
+scikit-learn
+plotly
+python-multipart
+matplotlib
+itsdangerous
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1

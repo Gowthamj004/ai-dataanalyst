@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>AI Data Analyst - Login</title>
+
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh; 
+            margin: 0; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+        .login-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 16px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%; 
+            max-width: 400px;
+        }
+        h2 { 
+            text-align: center; 
+            color: #333; 
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        #error-msg {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        input[type="email"], input[type="password"] { 
+            width: 100%; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border: 2px solid #ddd; 
+            border-radius: 8px; 
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus { 
+            outline: none; 
+            border-color: #667eea;
+        }
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: 500;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover { 
+            opacity: 0.9; 
+            transform: translateY(-1px);
+        }
+        .register-link { 
+            text-align: center; 
+            margin-top: 20px;
+            color: #666;
+        }
+        .register-link a { 
+            color: #667eea; 
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .admin-hint {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>🔐 Login to AI Data Analyst Pro</h2>
+
+        <!-- Error Message -->
+        <p id="error-msg"></p>
+        
+        <!-- Login Form -->
+        <form method="post" action="/login">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- Demo Admin -->
+        <div class="admin-hint">
+            <strong>💡 Demo Admin:</strong><br>
+            admin@example.com / admin123
+        </div>
+
+        <!-- Register Link -->
+        <div class="register-link">
+            New user? <a href="/register.html">Register here</a>
+        </div>
+    </div>
+
+    <!-- Error Handling Script -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const error = params.get("error");
+
+        if (error === "invalid") {
+            document.getElementById("error-msg").innerText = "❌ Invalid email or password";
+        } else if (error === "server") {
+            document.getElementById("error-msg").innerText = "⚠️ Server error. Try again later.";
+        }
+    </script>
+</body>
+</html>

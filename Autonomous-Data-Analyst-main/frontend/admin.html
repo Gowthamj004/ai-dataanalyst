@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f0f0f0; font-weight: bold; }
+        button { padding: 5px 10px; cursor: pointer; border: none; border-radius: 3px; }
+        .danger { background: #dc3545; color: white; }
+        .danger:hover { background: #c82333; }
+        .view { background: #007bff; color: white; }
+        .view:hover { background: #0056b3; }
+        .stats { background: #e9ecef; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .loading { color: #6c757d; }
+        .logout-form {
+    margin: 0;
+}
+    </style>
+    
+</head>
+
+<body>
+    <div class="header">
+        <h1>🔐 Admin Dashboard</h1>
+
+        <form method="POST" action="/logout" class="logout-form">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+    <div class="stats" id="stats">Loading...</div>
+
+    <h2>👥 Users</h2>
+    <table id="usersTable">
+        <tr>
+            <th>ID</th><th>Username</th><th>Email</th>
+            <th>Created</th><th>Admin</th><th>Actions</th>
+        </tr>
+    </table>
+
+    <h2>📊 All Datasets</h2>
+    <div id="datasets">Loading datasets...</div>
+
+<script>
+let selectedUser = null;
+
+async function loadAdminData() {
+    try {
+        // Stats
+        const statsRes = await fetch('/admin/stats');
+        const stats = await statsRes.json();
+        document.getElementById('stats').innerHTML =
+            `Total Users: ${stats.users} | Total Datasets: ${stats.datasets}`;
+
+        // Users
+        const usersRes = await fetch('/admin/users');
+        const users = await usersRes.json();
+        const table = document.getElementById("usersTable");
+
+        table.innerHTML = `
+            <tr>
+                <th>ID</th><th>Username</th><th>Email</th>
+                <th>Created</th><th>Admin</th><th>Actions</th>
+            </tr>`;
+
+        users.forEach(u => {
+            table.innerHTML += `
+                <tr>
+                    <td>${u.id}</td>
+                    <td>${u.username}</td>
+                    <td>${u.email}</td>
+                    <td>${u.created_at ? new Date(u.created_at).toLocaleDateString() : ''}</td>
+                    <td>${u.is_admin ? '⭐ YES' : 'No'}</td>
+                    <td>
+                        <button class="view" onclick="viewUser(${u.id})">View</button>
+                        <button class="danger" onclick="deleteUser(${u.id})">Delete</button>
+                    </td>
+                </tr>`;
+        });
+
+        // Datasets
+        const datasetsRes = await fetch('/admin/datasets');
+        const datasets = await datasetsRes.json();
+
+        let html = `
+            <table>
+                <tr>
+                    <th>User ID</th><th>Filename</th><th>Rows</th>
+                    <th>Status</th><th>Created</th>
+                </tr>`;
+
+        datasets.slice(-20).reverse().forEach(d => {
+            html += `
+                <tr>
+                    <td>${d.user_id}</td>
+                    <td>${d.filename}</td>
+                    <td>${d.rows}</td>
+                    <td>${d.is_processed ? '✅ Processed' : '🔄 Raw'}</td>
+                    <td>${d.created_at ? new Date(d.created_at).toLocaleDateString() : ''}</td>
+                </tr>`;
+        });
+
+        html += '</table>';
+        document.getElementById("datasets").innerHTML = html;
+
+    } catch (e) {
+        alert("Admin access required");
+        window.location.href = '/login.html';
+    }
+}
+
+async function viewUser(userId) {
+    selectedUser = userId;
+    try {
+        const res = await fetch(`/admin/user/${userId}/datasets`);
+        const data = await res.json();
+
+        let html = `<h4>User ${userId} Datasets:</h4><ul>`;
+        data.forEach(d => {
+            html += `<li>${d.filename} | ${d.rows} rows | ${d.is_processed ? '✅ Processed' : '🔄 Raw'}</li>`;
+        });
+        html += '</ul>';
+
+        document.getElementById("datasets").innerHTML = html;
+
+    } catch (e) {
+        alert("Error loading user data");
+    }
+}
+
+async function deleteUser(userId) {
+    if (!confirm(`Delete user ID ${userId}?`)) return;
+
+    try {
+        await fetch(`/admin/delete-user/${userId}`, { method: 'DELETE' });
+        alert('User deleted');
+        loadAdminData();
+    } catch (e) {
+        alert('Delete failed');
+    }
+}
+
+// Initial load
+loadAdminData();
+
+// Auto refresh every 10s
+setInterval(loadAdminData, 10000);
+</script>
+
+</body>
+</html>

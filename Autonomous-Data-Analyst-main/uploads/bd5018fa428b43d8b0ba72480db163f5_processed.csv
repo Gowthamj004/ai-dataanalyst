@@ -1,0 +1,13 @@
+Code,Unpaid_activities,Census_usually_resident_population_count_aged_15_years_and_over
+00,No activities,0.06631656866401295
+01,"Household work, cooking, repairs, gardening, etc, for own household",0.5000546441315019
+02,Looking after a child who is a member of own household,0.16790169915081893
+03,Looking after a member of own household who is ill or has a disability,0.0405093283729231
+04,Looking after a child who does not live in own household,0.08013815388463441
+05,Helping someone who is ill or has a disability who does not live in own household,0.04612190035389117
+06,"Other helping or voluntary work for or through any organisation, group or marae",0.08694782668458843
+77,Response unidentifiable,0.0
+99,Not stated,0.12007963396318676
+TotalStated,Total stated,0.5830410529529801
+TotalResponse,Total responses,1.0
+Total,Total,0.7071243553964178

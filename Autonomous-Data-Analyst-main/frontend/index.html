@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+<head>
+    <title>AI Data Analyst Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: #f8f9fa;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .section { 
+            margin: 25px 0; 
+            padding: 25px; 
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .dataset-box {
+            flex: 1; 
+            min-width: 350px;
+            padding: 20px; 
+            border: 3px solid #ddd; 
+            border-radius: 12px; 
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .history-section {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .history-btn {
+            background: linear-gradient(135deg, #28a745, #20c997) !important;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+        .history-btn:hover { background: linear-gradient(135deg, #218838, #1ea085) !important; }
+        .form-row { 
+            display: flex; 
+            gap: 15px; 
+            align-items: end; 
+            flex-wrap: wrap; 
+        }
+        .form-group { 
+            flex: 1; 
+            min-width: 180px;
+            margin-bottom: 10px;
+        }
+        select { 
+            padding: 12px;
+            margin: 5px; 
+            border: 2px solid #ddd; 
+            border-radius: 6px;
+            font-size: 14px;
+            min-width: 160px;
+            width: 100%;
+        }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .modal-content { background: white; margin: 5% auto; padding: 0; border-radius: 12px; width: 90%; max-width: 1000px; max-height: 80vh; overflow-y: auto; }
+        .modal-header { padding: 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px 12px 0 0; }
+        .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .history-table { width: 100%; border-collapse: collapse; }
+        .history-table th, .history-table td { padding: 12px; border: 1px solid #e0e0e0; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+        input[type=file] { padding: 10px; margin: 5px; border: 2px solid #ddd; border-radius: 6px; font-size: 14px; }
+        canvas { max-height: 500px !important; width: 100% !important; border-radius: 8px; }
+        #datasets { display: flex; gap: 25px; flex-wrap: wrap; }
+        .raw { border-color: #007bff; background: linear-gradient(135deg, #e7f3ff 0%, #fff 100%); }
+        .processed { border-color: #28a745; background: linear-gradient(135deg, #d4edda 0%, #fff 100%); }
+        .dataset-item { padding: 15px; margin: 10px 0; background: white; border-radius: 8px; cursor: pointer; border-left: 5px solid #007bff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .dataset-item:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .dataset-item.selected { background: linear-gradient(135deg, #007bff, #0056b3) !important; color: white !important; border-left-color: #fff; }
+        .selected-file { background: linear-gradient(135deg, #007bff, #0056b3); color: white; padding: 20px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 4px 16px rgba(0,123,255,0.3); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px 30px; border-radius: 16px; color: white; }
+        .header-container h1 { margin: 0; font-size: 32px; }
+        .user-info-container { display: flex; align-items: center; gap: 20px; }
+        #userInfo { margin: 0; font-size: 18px; font-weight: 500; }
+        #logoutBtn { background-color: #dc3545 !important; padding: 12px 24px; font-size: 16px; }
+        #logoutBtn:hover { background-color: #c82333 !important; }
+        .loading { color: #6c757d; }
+        .unauthorized { color: #dc3545; }
+        .stats-bar { background: linear-gradient(90deg, #007bff 0%, #28a745 50%, #ffc107 100%); padding: 15px 25px; border-radius: 10px; margin-bottom: 25px; text-align: center; color: white; font-weight: bold; }
+        h2, h3 { color: #333; }
+        h3 { margin-top: 0; }
+        .describe-table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 10px; }
+        .describe-table th, .describe-table td { border: 1px solid #e0e0e0; padding: 6px 8px; text-align: right; }
+        .describe-table th:first-child, .describe-table td:first-child { text-align: left; }
+        @media (max-width: 768px) { #datasets { flex-direction: column; } .dataset-box { min-width: auto; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-container">
+            <h1>📊 AI Data Analyst Pro</h1>
+            <div class="user-info-container">
+                <h2 id="userInfo" class="loading">Checking authentication...</h2>
+                <form id="logoutForm" method="POST" action="/logout" style="margin:0; display:none;">
+                    <button type="submit" id="logoutBtn">Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="stats-bar" id="statsBar">📊 <strong>0 Raw Datasets</strong> | ✅ <strong>0 Processed Datasets</strong></div>
+
+        <div class="section">
+            <h3>📁 Upload New File (CSV/Excel)</h3>
+            <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: block; margin-bottom: 15px;">
+            <button onclick="uploadFile()">Upload</button>
+            <div id="uploadStatus"></div>
+        </div>
+
+        <div class="history-section">
+            <button class="history-btn" onclick="openHistory()">📜 View Complete History</button>
+        </div>
+
+        <div class="section">
+            <h3>📋 My Datasets</h3>
+            <div id="datasets">
+                <div id="rawDatasets" class="dataset-box raw">
+                    <h4>🔄 Raw Datasets (0)</h4>
+                    <div style="color:#999; padding:20px;">No raw datasets - upload to get started!</div>
+                </div>
+                <div id="processedDatasets" class="dataset-box processed">
+                    <h4>✅ Processed Datasets (0)</h4>
+                    <div style="color:#999; padding:20px;">No processed datasets</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div id="selectedFileDisplay" style="display:none;" class="selected-file">
+                <strong>📂 Selected File:</strong> 
+                <span id="selectedFileName">None</span> 
+                <span id="selectedFileInfo" style="float:right; font-size:0.9em;"></span>
+                <div style="margin-top:10px;">
+                    <button id="downloadCsvBtn" onclick="downloadCsv()" disabled>⬇️ Download CSV</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🧠 Insights</h3>
+            <div id="insightsBox" style="color:#555; font-size:14px;">
+                Select a dataset to view insights.
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📊 Describe Statistics</h3>
+            <div id="describeBox" style="color:#555; font-size:13px;">
+                Select a dataset to view summary statistics.
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🔧 Preprocessing Options</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="checkbox" id="dropna"> Drop NA values
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="normalize"> Normalize (0–1) numeric
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="dedup"> Remove duplicates
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="fillna_num"> Fill numeric NA (mean)
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="fillna_cat"> Fill categorical NA (mode)
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="standardize"> Standardize numeric (z-score)
+                </div>
+                <div class="form-group">
+                    <button onclick="preprocessFile()" id="preprocessBtn" disabled>✅ Apply Preprocessing</button>
+                </div>
+            </div>
+            <div id="preprocessStatus"></div>
+        </div>
+
+        <div class="section">
+            <h3>📈 Generate Chart</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>X Axis: </label>
+                    <select id="xCol" disabled>
+                        <option value="">Select column...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Y Axis (numeric only): </label>
+                    <select id="yCol" disabled>
+                        <option value="">Select column...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chart Type: </label>
+                    <select id="chartType">
+                        <option value="line">Line Chart</option>
+                        <option value="bar">Bar Chart</option>
+                        <option value="pie">Pie Chart</option>
+                        <option value="scatter">Scatter Plot</option>
+                        <option value="doughnut">Doughnut</option>
+                        <option value="radar">Radar</option>
+                        <option value="polarArea">Polar Area</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button onclick="generateChart()" id="chartBtn" disabled>📊 GENERATE CHART</button>
+                </div>
+            </div>
+            <div style="margin-top:10px;">
+                <button id="quickTimeSeriesBtn" onclick="quickTimeSeries()" disabled>⏱️ Quick Time-Series Chart</button>
+            </div>
+            <div id="chartStatus"></div>
+        </div>
+
+        <div class="section">
+            <canvas id="chartCanvas"></canvas>
+            <div id="chartInsightNote" style="margin-top:10px; color:#555; font-size:13px;"></div>
+        </div>
+
+        <div class="section">
+            <h3>📄 Data Table / Excel Workspace</h3>
+            <div id="dataTableControls" style="margin-bottom:10px; display:none;">
+                <button onclick="loadFullTable()">View all rows</button>
+                <button onclick="loadPreview(100)">Preview first 100 rows</button>
+            </div>
+            <div id="dataTableBox" style="max-height:400px; overflow:auto; font-size:13px; border:1px solid #ddd; border-radius:8px; padding:8px;">
+                Select a dataset to see the table.
+            </div>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span style="font-size: 24px;">📜 Complete Upload History</span>
+                <span class="close" onclick="closeHistory()">&times;</span>
+            </div>
+            <div style="padding: 25px;">
+                <div id="historyContent" style="color:#999; padding:20px; text-align:center;">Loading history...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFileId = null;
+        let currentColumns = [];
+        let selectedDatasetElement = null;
+        let chart = null;
+        let isAuthenticated = false;
+        let lastDescribe = null; // cache describe for chart + table
+        let numericColumns = [];
+        let dateColumns = [];
+        let currentPreviewLimit = 100;
+        let tableIsFull = false;
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/me');
+                if (response.ok) {
+                    const user = await response.json();
+                    let userDisplay = `✅ ${user.username}`;
+                    if (user.is_admin) {
+                        userDisplay += ' <span style="color:gold; font-size:1.1em;">⭐ ADMIN</span>';
+                    }
+                    document.getElementById('userInfo').innerHTML = userDisplay;
+                    document.getElementById('logoutForm').style.display = 'block';
+                    isAuthenticated = true;
+                    return true;
+                }
+            } catch (error) {
+                console.log('Not authenticated');
+            }
+            
+            isAuthenticated = false;
+            document.getElementById('userInfo').innerHTML = 
+                '<span style="color:#dc3545;">⚠️ <a href="/login.html" style="color:#ffd700;">Login</a></span>';
+            document.getElementById('logoutForm').style.display = 'none';
+            document.getElementById('statsBar').innerHTML = '📊 0 Raw | ✅ 0 Processed';
+            return false;
+        }
+
+        async function loadDatasets() {
+            try {
+                const response = await fetch('/api/datasets');
+                const data = await response.json();
+                
+                const rawContainer = document.getElementById('rawDatasets');
+                const processedContainer = document.getElementById('processedDatasets');
+                
+                const rawList = Array.isArray(data.raw) ? data.raw : [];
+                const processedList = Array.isArray(data.processed) ? data.processed : [];
+
+                rawContainer.innerHTML = `<h4>🔄 Raw Datasets (${rawList.length})</h4>`;
+                if (rawList.length === 0) {
+                    rawContainer.innerHTML += '<div style="color:#999; padding:20px;">No raw datasets</div>';
+                } else {
+                    rawList.forEach(dataset => {
+                        const div = document.createElement('div');
+                        div.className = 'dataset-item';
+                        const rows = typeof dataset.rows === 'number' ? dataset.rows : 0;
+                        const cols = typeof dataset.columns === 'string' && dataset.columns.length
+                            ? dataset.columns.split(',').length
+                            : 0;
+                        div.innerHTML = `
+                            <strong>${dataset.filename}</strong><br>
+                            <small>${rows.toLocaleString()} rows | ${cols} cols</small>
+                        `;
+                        div.onclick = () => selectDataset(dataset, div);
+                        rawContainer.appendChild(div);
+                    });
+                }
+                
+                processedContainer.innerHTML = `<h4>✅ Processed Datasets (${processedList.length})</h4>`;
+                if (processedList.length === 0) {
+                    processedContainer.innerHTML += '<div style="color:#999; padding:20px;">No processed datasets</div>';
+                } else {
+                    processedList.forEach(dataset => {
+                        const div = document.createElement('div');
+                        div.className = 'dataset-item processed';
+                        const rows = typeof dataset.rows === 'number' ? dataset.rows : 0;
+                        const cols = typeof dataset.columns === 'string' && dataset.columns.length
+                            ? dataset.columns.split(',').length
+                            : 0;
+                        div.innerHTML = `
+                            <strong>${dataset.filename}</strong><br>
+                            <small>${rows.toLocaleString()} rows | ${cols} cols</small>
+                        `;
+                        div.onclick = () => selectDataset(dataset, div);
+                        processedContainer.appendChild(div);
+                    });
+                }
+
+                // Auto-select last dataset from localStorage
+                try {
+                    const lastIdStr = localStorage.getItem('lastFileId');
+                    if (lastIdStr) {
+                        const lastId = parseInt(lastIdStr, 10);
+                        if (!isNaN(lastId)) {
+                            const allDatasets = rawList.concat(processedList);
+                            const found = allDatasets.find(d => d.id === lastId);
+                            if (found) {
+                                const boxes = document.querySelectorAll('.dataset-item');
+                                boxes.forEach(box => {
+                                    if (box.innerHTML.includes(found.filename)) {
+                                        selectDataset(found, box);
+                                    }
+                                });
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.warn('localStorage read failed', e);
+                }
+            } catch (e) {
+                console.error('Error loading datasets:', e);
+            }
+        }
+
+        function selectDataset(dataset, element) {
+            if (selectedDatasetElement) {
+                selectedDatasetElement.classList.remove('selected');
+            }
+            
+            selectedDatasetElement = element;
+            element.classList.add('selected');
+            currentFileId = dataset.id;
+            currentColumns = typeof dataset.columns === 'string' && dataset.columns.length
+                ? dataset.columns.split(',')
+                : [];
+            
+            document.getElementById('selectedFileDisplay').style.display = 'block';
+            document.getElementById('selectedFileName').textContent = dataset.filename;
+            const rows = typeof dataset.rows === 'number' ? dataset.rows : 0;
+            document.getElementById('selectedFileInfo').textContent = `${rows.toLocaleString()} rows`;
+            
+            document.getElementById('preprocessBtn').disabled = false;
+            document.getElementById('chartBtn').disabled = false;
+            document.getElementById('quickTimeSeriesBtn').disabled = true; // will be enabled after describe
+            document.getElementById('downloadCsvBtn').disabled = false;
+
+            populateColumns();
+
+            loadInsights();
+            loadDescribeAndSchema();
+            loadPreview(100);  // initial table preview
+
+            try {
+                localStorage.setItem('lastFileId', String(currentFileId));
+            } catch (e) {
+                console.warn('localStorage not available', e);
+            }
+        }
+
+        function populateColumns() {
+            const xCol = document.getElementById('xCol');
+            const yCol = document.getElementById('yCol');
+            
+            xCol.innerHTML = '<option value="">Select column...</option>';
+            yCol.innerHTML = '<option value="">Select column...</option>';
+            
+            currentColumns.forEach(col => {
+                const trimmed = String(col).trim();
+                if (!trimmed) return;
+                const option1 = new Option(trimmed, trimmed);
+                xCol.add(option1);
+            });
+
+            // Y will be populated after we know numericColumns from describe
+            yCol.disabled = false;
+            xCol.disabled = false;
+        }
+
+        // Use describe to fill numericColumns, dateColumns, describe table, and Y-axis options
+        async function loadDescribeAndSchema() {
+            const box = document.getElementById('describeBox');
+            if (!currentFileId) {
+                box.textContent = 'Select a dataset to view summary statistics.';
+                return;
+            }
+            box.innerHTML = '<span class="loading">Loading summary statistics...</span>';
+
+            try {
+                const res = await fetch(`/api/describe?file_id=${encodeURIComponent(currentFileId)}`);
+                if (!res.ok) {
+                    box.innerHTML = '<span class="error">Failed to load summary stats.</span>';
+                    return;
+                }
+                const data = await res.json();
+                lastDescribe = data;
+
+                numericColumns = Array.isArray(data.numeric_columns) ? data.numeric_columns : [];
+                dateColumns = Array.isArray(data.date_columns) ? data.date_columns : [];
+
+                // Populate Y axis with numeric only
+                const yCol = document.getElementById('yCol');
+                yCol.innerHTML = '<option value="">Select column...</option>';
+                numericColumns.forEach(col => {
+                    const option = new Option(col, col);
+                    yCol.add(option);
+                });
+
+                // Enable if we have real dates+numeric OR at least 2 numeric cols (e.g. Year + Value)
+                const quickBtn = document.getElementById('quickTimeSeriesBtn');
+                if ((dateColumns.length > 0 && numericColumns.length > 0) || numericColumns.length > 1) {
+                    quickBtn.disabled = false;
+                } else {
+                    quickBtn.disabled = true;
+                }
+
+                // Build describe table from numeric_stats
+                const stats = data.numeric_stats || {};
+                const statNames = ['count', 'mean', 'std', 'min', 'max'];
+                const columns = Object.keys(stats);
+                if (!columns.length) {
+                    box.innerHTML = '<span style="color:#777;">No numeric summary statistics available.</span>';
+                    return;
+                }
+
+                let html = '<table class="describe-table"><thead><tr><th>Metric</th>';
+                columns.forEach(col => {
+                    html += `<th>${col}</th>`;
+                });
+                html += '</tr></thead><tbody>';
+
+                statNames.forEach(stat => {
+                    html += `<tr><td>${stat}</td>`;
+                    columns.forEach(col => {
+                        const val = stats[col] && stats[col][stat] != null ? stats[col][stat] : '';
+                        const num = typeof val === 'number'
+    ? val.toFixed(stat === 'count' ? 0 : 3)
+    : val;
+                        html += `<td>${num}</td>`;
+                    });
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table>';
+                box.innerHTML = html;
+            } catch (e) {
+                console.error('describe error', e);
+                box.innerHTML = '<span class="error">Error while loading summary stats.</span>';
+            }
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            const status = document.getElementById('uploadStatus');
+            
+            if (!file) {
+                status.innerHTML = '<span class="error">Please select a file</span>';
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            status.innerHTML = '<span class="loading">Uploading...</span>';
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                
+                if (response.ok) {
+                    const rows = typeof result.rows === 'number' ? result.rows : 0;
+                    const tag = result.converted_from === 'excel'
+                        ? ' (Excel → CSV)'
+                        : '';
+                    status.innerHTML = `<span class="success">✅ Uploaded: ${result.filename} (${rows.toLocaleString()} rows)${tag}</span>`;
+                    fileInput.value = '';
+                    loadDatasets();
+                    updateStatsBar();
+                } else {
+                    const msg = result && result.detail ? result.detail : 'Upload error';
+                    status.innerHTML = `<span class="error">❌ ${msg}</span>`;
+                }
+            } catch (e) {
+                status.innerHTML = '<span class="error">❌ Upload failed</span>';
+            }
+        }
+
+        async function preprocessFile() {
+            if (!currentFileId) {
+                alert('Please select a dataset first');
+                return;
+            }
+            
+            const dropna = document.getElementById('dropna').checked;
+            const normalize = document.getElementById('normalize').checked;
+            const dedup = document.getElementById('dedup').checked;
+            const fillnaNum = document.getElementById('fillna_num').checked;
+            const fillnaCat = document.getElementById('fillna_cat').checked;
+            const standardize = document.getElementById('standardize').checked;
+            
+            const status = document.getElementById('preprocessStatus');
+            status.innerHTML = '<span class="loading">Processing...</span>';
+            
+            try {
+                const formData = new FormData();
+                formData.append('file_id', currentFileId);
+                formData.append('dropna', dropna);
+                formData.append('normalize', normalize);
+                formData.append('dedup', dedup);
+                formData.append('fillna_num', fillnaNum);
+                formData.append('fillna_cat', fillnaCat);
+                formData.append('standardize', standardize);
+                
+                const response = await fetch('/api/preprocess', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                
+                if (response.ok) {
+                    const rows = typeof result.rows === 'number' ? result.rows : 0;
+                    status.innerHTML = `<span class="success">✅ Preprocessed: ${rows.toLocaleString()} rows</span>`;
+                    document.getElementById('dropna').checked = false;
+                    document.getElementById('normalize').checked = false;
+                    document.getElementById('dedup').checked = false;
+                    document.getElementById('fillna_num').checked = false;
+                    document.getElementById('fillna_cat').checked = false;
+                    document.getElementById('standardize').checked = false;
+                    loadDatasets();
+                    updateStatsBar();
+                } else {
+                    const msg = result && result.detail ? result.detail : 'Preprocess error';
+                    status.innerHTML = `<span class="error">❌ ${msg}</span>`;
+                }
+            } catch (e) {
+                status.innerHTML = '<span class="error">❌ Preprocessing failed</span>';
+            }
+        }
+
+        async function generateChart() {
+            if (!currentFileId) {
+                alert('Please select a dataset first');
+                return;
+            }
+            
+            const x = document.getElementById('xCol').value;
+            const y = document.getElementById('yCol').value;
+            const chartType = document.getElementById('chartType').value;
+            
+            if (!x || !y) {
+                alert('Please select X and Y columns');
+                return;
+            }
+            
+            const status = document.getElementById('chartStatus');
+            status.innerHTML = '<span class="loading">Generating chart...</span>';
+            
+            try {
+                const response = await fetch(`/api/chart?file_id=${encodeURIComponent(currentFileId)}&x=${encodeURIComponent(x)}&y=${encodeURIComponent(y)}&chart_type=${encodeURIComponent(chartType)}`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    renderChart(data);
+                    status.innerHTML = '<span class="success">✅ Chart generated!</span>';
+                } else {
+                    const msg = data && data.detail ? data.detail : 'Chart error';
+                    status.innerHTML = `<span class="error">❌ ${msg}</span>`;
+                }
+            } catch (e) {
+                status.innerHTML = '<span class="error">❌ Chart generation failed</span>';
+            }
+        }
+
+        // Quick time-series: prefer date+numeric, else fallback to two numeric columns (e.g. Year + Value)
+        async function quickTimeSeries() {
+            if (!currentFileId) {
+                alert('Time-series not available for this dataset');
+                return;
+            }
+
+            let x, y;
+
+            if (dateColumns.length && numericColumns.length) {
+                x = dateColumns[0];
+                y = numericColumns[0];
+            } else if (numericColumns.length > 1) {
+                // assume first numeric is time-like (Year), second is value
+                x = numericColumns[0];
+                y = numericColumns[1];
+            } else {
+                alert('Time-series not available for this dataset');
+                return;
+            }
+
+            document.getElementById('xCol').value = x;
+            document.getElementById('yCol').value = y;
+            document.getElementById('chartType').value = 'line';
+            await generateChart();
+        }
+
+        function renderChart(data) {
+            const ctx = document.getElementById('chartCanvas').getContext('2d');
+            const noteBox = document.getElementById('chartInsightNote');
+            
+            if (chart) {
+                chart.destroy();
+            }
+
+            const labels = Array.isArray(data.labels) ? data.labels : [];
+            const valuesRaw = Array.isArray(data.values) ? data.values : [];
+            const values = valuesRaw.map(v => {
+                const num = typeof v === 'number' ? v : parseFloat(v);
+                return isNaN(num) ? 0 : num;
+            });
+
+            const chartType = data.chart_type || 'bar';
+
+            chart = new Chart(ctx, {
+                type: chartType,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: data.series_label || 'Series',
+                        data: values,
+                        backgroundColor: [
+                            'rgba(75, 192, 192, 0.6)',
+                            'rgba(255, 99, 132, 0.6)',
+                            'rgba(54, 162, 235, 0.6)',
+                            'rgba(255, 206, 86, 0.6)',
+                            'rgba(153, 102, 255, 0.6)',
+                            'rgba(255, 159, 64, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 2,
+                        fill: chartType === 'line' ? true : false,
+                        tension: 0.2,
+                        pointRadius: chartType === 'line' || chartType === 'scatter' ? 3 : 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: chartType !== 'pie' && chartType !== 'doughnut',
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    const v = ctx.parsed.y !== undefined ? ctx.parsed.y : ctx.parsed;
+                                    if (typeof v === 'number') {
+                                        return `${ctx.dataset.label}: ${v.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+                                    }
+                                    return `${ctx.dataset.label}: ${v}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: (chartType === 'pie' || chartType === 'doughnut' || chartType === 'radar' || chartType === 'polarArea')
+                        ? {}
+                        : {
+                            x: {
+                                ticks: {
+                                    maxRotation: 45,
+                                    minRotation: 0,
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value.toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                }
+            });
+
+            noteBox.textContent = '';
+            if (lastDescribe && lastDescribe.correlations) {
+                const x = document.getElementById('xCol').value;
+                const y = document.getElementById('yCol').value;
+                const corrRow = lastDescribe.correlations[x] || {};
+                const r = typeof corrRow[y] === 'number' ? corrRow[y] : null;
+                if (r !== null && Math.abs(r) >= 0.5) {
+                    const dir = r > 0 ? 'positively' : 'negatively';
+                    noteBox.textContent = `Note: ${x} and ${y} are ${dir} correlated (r = ${r.toFixed(2)}).`;
+                }
+            }
+        }
+
+        async function loadPreview(limit = 100) {
+            if (!currentFileId) return;
+            currentPreviewLimit = limit;
+            tableIsFull = false;
+            await fetchAndRenderTable(limit);
+        }
+
+        async function loadFullTable() {
+            if (!currentFileId) return;
+            tableIsFull = true;
+            await fetchAndRenderTable(1000); // cap for now
+        }
+
+        async function fetchAndRenderTable(limit) {
+            const box = document.getElementById('dataTableBox');
+            const controls = document.getElementById('dataTableControls');
+            box.innerHTML = '<span class="loading">Loading table...</span>';
+            controls.style.display = 'block';
+
+            try {
+                const res = await fetch(`/api/preview?file_id=${encodeURIComponent(currentFileId)}&limit=${encodeURIComponent(limit)}`);
+                if (!res.ok) {
+                    box.innerHTML = '<span class="error">Failed to load table preview.</span>';
+                    return;
+                }
+                const data = await res.json();
+                renderTable(data);
+            } catch (e) {
+                console.error('table error', e);
+                box.innerHTML = '<span class="error">Error while loading table.</span>';
+            }
+        }
+
+        function renderTable(data) {
+            const box = document.getElementById('dataTableBox');
+            const cols = Array.isArray(data.columns) ? data.columns : [];
+            const rows = Array.isArray(data.rows) ? data.rows : [];
+            const total = typeof data.total_rows === 'number' ? data.total_rows : rows.length;
+
+            if (!cols.length) {
+                box.innerHTML = '<span style="color:#777;">No data to display.</span>';
+                return;
+            }
+
+            let html = '<table class="describe-table"><thead><tr>';
+            cols.forEach(c => {
+                html += `<th>${c}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            rows.forEach(r => {
+                html += '<tr>';
+                cols.forEach(c => {
+                    let v = r[c];
+                    if (v === null || v === undefined) v = '';
+                    html += `<td>${String(v)}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+
+            const info = tableIsFull
+                ? `Showing up to ${rows.length.toLocaleString()} of ${total.toLocaleString()} rows.`
+                : `Preview: showing first ${rows.length.toLocaleString()} of ${total.toLocaleString()} rows.`;
+
+            box.innerHTML = `<div style="margin-bottom:6px; color:#555;">${info}</div>${html}`;
+        }
+
+        async function updateStatsBar() {
+            try {
+                const response = await fetch('/api/datasets');
+                if (response.ok) {
+                    const data = await response.json();
+                    const rawList = Array.isArray(data.raw) ? data.raw : [];
+                    const processedList = Array.isArray(data.processed) ? data.processed : [];
+                    document.getElementById('statsBar').innerHTML = `
+                        📊 <strong>${rawList.length} Raw Datasets</strong> | 
+                        ✅ <strong>${processedList.length} Processed Datasets</strong>
+                    `;
+                }
+            } catch (e) {
+                document.getElementById('statsBar').innerHTML = '📊 0 Raw | ✅ 0 Processed';
+            }
+        }
+
+        async function openHistory() {
+            try {
+                const res = await fetch('/api/history');
+                const data = await res.json();
+                const container = document.getElementById('historyContent');
+
+                const historyList = Array.isArray(data.history) ? data.history : [];
+                
+                if (historyList.length === 0) {
+                    container.innerHTML = 'No upload history found.';
+                } else {
+                    let html = '<table class="history-table"><tr><th>Filename</th><th>Rows</th><th>Status</th><th>Date</th></tr>';
+                    historyList.forEach(h => {
+                        const rows = typeof h.rows === 'number' ? h.rows : 0;
+                        const dateObj = h.date ? new Date(h.date) : null;
+                        const dateStr = dateObj && !isNaN(dateObj.getTime())
+                            ? dateObj.toLocaleString()
+                            : '';
+                        html += `<tr><td>${h.filename}</td><td>${rows.toLocaleString()}</td><td>${h.status}</td><td>${dateStr}</td></tr>`;
+                    });
+                    html += '</table>';
+                    container.innerHTML = html;
+                }
+                document.getElementById('historyModal').style.display = 'block';
+            } catch(e) {
+                document.getElementById('historyContent').innerHTML = 'Error loading history';
+            }
+        }
+
+        function closeHistory() {
+            document.getElementById('historyModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('historyModal');
+            if (event.target == modal) {
+                closeHistory();
+            }
+        }
+
+        async function loadInsights() {
+            const box = document.getElementById('insightsBox');
+            if (!currentFileId) {
+                box.textContent = 'Select a dataset to view insights.';
+                return;
+            }
+
+            box.innerHTML = '<span class="loading">Analyzing dataset...</span>';
+
+            try {
+                const res = await fetch(`/api/describe?file_id=${encodeURIComponent(currentFileId)}`);
+                if (!res.ok) {
+                    box.innerHTML = '<span class="error">Failed to load insights.</span>';
+                    return;
+                }
+                const data = await res.json();
+
+                lastDescribe = data;
+
+                const insights = [];
+
+                const missing = data.missing_pct || {};
+                for (const [col, pctRaw] of Object.entries(missing)) {
+                    const pct = Number(pctRaw);
+                    if (isNaN(pct)) continue;
+                    if (pct >= 20) {
+                        insights.push(`Column <strong>${col}</strong> has high missing values (${pct.toFixed(1)}%).`);
+                    } else if (pct >= 5) {
+                        insights.push(`Column <strong>${col}</strong> has moderate missing values (${pct.toFixed(1)}%).`);
+                    }
+                }
+
+                const corrs = data.correlations || {};
+                for (const [c1, rowCorr] of Object.entries(corrs)) {
+                    for (const [c2, rRaw] of Object.entries(rowCorr || {})) {
+                        if (c1 >= c2) continue;
+                        const r = Number(rRaw);
+                        if (!isFinite(r)) continue;
+                        if (Math.abs(r) >= 0.5) {
+                            const dir = r > 0 ? 'positively' : 'negatively';
+                            insights.push(
+                                `Columns <strong>${c1}</strong> and <strong>${c2}</strong> are moderately to strongly ${dir} correlated (r = ${r.toFixed(2)}).`
+                            );
+                        }
+                    }
+                }
+
+                const outliers = data.outliers || {};
+                const rowCount = typeof data.row_count === 'number' ? data.row_count : 0;
+                if (rowCount > 0) {
+                    for (const [col, countRaw] of Object.entries(outliers)) {
+                        const count = Number(countRaw);
+                        if (!isFinite(count) || count <= 0) continue;
+                        const pct = (count / rowCount) * 100;
+                        if (pct >= 2) {
+                            insights.push(
+                                `Column <strong>${col}</strong> has about ${pct.toFixed(1)}% outliers (1.5×IQR rule).`
+                            );
+                        }
+                    }
+                }
+
+                const categorical = data.categorical || {};
+                for (const [col, stats] of Object.entries(categorical)) {
+                    if (!stats || typeof stats !== 'object') continue;
+                    const topVal = stats.top;
+                    const freq = Number(stats.freq);
+                    const count = Number(stats.count);
+                    if (topVal != null && count > 0 && isFinite(freq)) {
+                        const share = (freq / count) * 100;
+                        if (share >= 60) {
+                            insights.push(
+                                `In column <strong>${col}</strong>, value <strong>${topVal}</strong> dominates with ${share.toFixed(1)}% of rows.`
+                            );
+                        }
+                    }
+                }
+
+                if (!insights.length) {
+                    box.innerHTML = '<span style="color:#777;">No strong patterns detected. Try selecting different columns or another dataset.</span>';
+                } else {
+                    box.innerHTML = '<ul style="padding-left:20px;">' +
+                        insights.map(i => `<li>${i}</li>`).join('') +
+                        '</ul>';
+                }
+            } catch (e) {
+                console.error('Insights error', e);
+                box.innerHTML = '<span class="error">Error while computing insights.</span>';
+            }
+        }
+
+        function downloadCsv() {
+            if (!currentFileId) {
+                alert('Please select a dataset first');
+                return;
+            }
+            const url = `/api/download?file_id=${encodeURIComponent(currentFileId)}`;
+            window.location.href = url;
+        }
+
+        checkAuth().then(auth => {
+            if (auth) {
+                loadDatasets();
+                updateStatsBar();
+            }
+        });
+
+        setInterval(() => {
+            if (!isAuthenticated) return;
+            updateStatsBar();
+        }, 10000);
+    </script>
+</body>
+</html>

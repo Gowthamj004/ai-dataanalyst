@@ -1,0 +1,335 @@
+2026-02-20 16:20:54,158 - main - INFO - Database engine created successfully
+2026-02-20 16:21:00,816 - main - INFO - Database engine created successfully
+2026-02-20 16:21:11,126 - main - INFO - File loaded: annual-enterprise-survey-2024-financial-year-provisional.csv, shape: (55620, 10)
+2026-02-20 16:21:11,245 - sqlalchemy.engine.Engine - INFO - SELECT CAST(SERVERPROPERTY('ProductVersion') AS VARCHAR)
+2026-02-20 16:21:11,245 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-02-20 16:21:11,249 - sqlalchemy.engine.Engine - INFO - SELECT schema_name()
+2026-02-20 16:21:11,249 - sqlalchemy.engine.Engine - INFO - [generated in 0.00048s] ()
+2026-02-20 16:21:11,272 - sqlalchemy.engine.Engine - INFO - SELECT CAST('test max support' AS NVARCHAR(max))
+2026-02-20 16:21:11,273 - sqlalchemy.engine.Engine - INFO - [generated in 0.00078s] ()
+2026-02-20 16:21:11,274 - sqlalchemy.engine.Engine - INFO - SELECT 1 FROM fn_listextendedproperty(default, default, default, default, default, default, default)
+2026-02-20 16:21:11,274 - sqlalchemy.engine.Engine - INFO - [generated in 0.00034s] ()
+2026-02-20 16:21:11,385 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-02-20 16:21:11,532 - sqlalchemy.engine.Engine - INFO - 
+                    INSERT INTO raw_data (filename, data)
+                    VALUES (%s, %s)
+                
+2026-02-20 16:21:11,532 - sqlalchemy.engine.Engine - INFO - [generated in 0.00080s] ('annual-enterprise-survey-2024-financial-year-provisional.csv', '[{"Year":2024,"Industry_aggregation_NZSIOC":"Level 1","Industry_code_NZSIOC":"99999","Industry_name_NZSIOC":"All industries","Units":"Dollars (millio ... (19541581 characters truncated) ... iable_category":"Financial ratios","Value":"46","Industry_code_ANZSIC06":"ANZSIC06 groups C111, C112, C113, C114, C115, C116, C117, C118, and C119"}]')
+2026-02-20 16:21:12,227 - main - INFO - Data inserted into raw_data table for annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-20 16:21:12,227 - sqlalchemy.engine.Engine - INFO - COMMIT
+2026-02-20 16:21:16,924 - main - INFO - Preprocessing annual-enterprise-survey-2024-financial-year-provisional.csv: original shape (55620, 10)
+2026-02-20 16:21:16,990 - main - INFO - Removed 0 duplicates
+2026-02-20 16:21:17,281 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-02-20 16:21:17,428 - sqlalchemy.engine.Engine - INFO - 
+                    INSERT INTO processed_data (filename, data)
+                    VALUES (%s, %s)
+                
+2026-02-20 16:21:17,428 - sqlalchemy.engine.Engine - INFO - [generated in 0.00136s] ('processed_annual-enterprise-survey-2024-financial-year-provisional.csv', '[{"Year":2024,"Industry_aggregation_NZSIOC":"Level 1","Industry_code_NZSIOC":"99999","Industry_name_NZSIOC":"All industries","Units":"Dollars (millio ... (19541581 characters truncated) ... iable_category":"Financial ratios","Value":"46","Industry_code_ANZSIC06":"ANZSIC06 groups C111, C112, C113, C114, C115, C116, C117, C118, and C119"}]')
+2026-02-20 16:21:18,832 - main - INFO - Processed data inserted: processed_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-20 16:21:18,833 - sqlalchemy.engine.Engine - INFO - COMMIT
+2026-02-20 16:21:30,839 - main - INFO - Chart generated: chart_20260220_162130.png
+2026-02-20 16:29:37,414 - main - INFO - Database engine created successfully - SQL AUTH
+2026-02-20 16:29:47,271 - main - INFO - File loaded: annual-enterprise-survey-2024-financial-year-provisional.csv, shape: (55620, 10)
+2026-02-20 16:29:48,361 - main - INFO - Data inserted into raw_data table for annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-20 16:29:52,644 - main - INFO - Preprocessing annual-enterprise-survey-2024-financial-year-provisional.csv: original shape (55620, 10)
+2026-02-20 16:29:52,697 - main - INFO - Removed 0 duplicates
+2026-02-20 16:29:53,920 - main - INFO - Processed data inserted: processed_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-20 16:31:06,396 - main - INFO - Chart generated: chart_20260220_163017.png
+2026-02-20 16:32:17,539 - main - ERROR - View records failed: Invalid table name
+2026-02-20 16:35:32,840 - main - INFO - Tables created successfully
+2026-02-20 16:36:06,103 - main - INFO - Test insert successful: 1 records
+2026-02-20 16:38:53,760 - main - INFO - Database engine created successfully - SQL AUTH
+2026-02-21 20:31:27,219 - main - INFO - Database engine created successfully - SQL AUTH
+2026-02-21 20:31:39,913 - main - INFO - File loaded: annual-enterprise-survey-2024-financial-year-provisional (1).csv, shape: (55620, 10)
+2026-02-21 20:31:42,308 - main - INFO - Data inserted into raw_data table for annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-21 20:31:46,829 - main - INFO - Preprocessing annual-enterprise-survey-2024-financial-year-provisional (1).csv: original shape (55620, 10)
+2026-02-21 20:31:46,924 - main - INFO - Removed 0 duplicates
+2026-02-21 20:31:48,278 - main - INFO - Processed data inserted: processed_annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-21 20:32:04,149 - main - INFO - Chart generated: chart_20260221_203203.png
+2026-02-21 21:46:14,948 - main - INFO - Database engine created successfully - SQL AUTH
+2026-02-22 07:32:38,003 - main - INFO - Database engine created successfully - SQL AUTH
+2026-02-22 07:41:12,610 - main - INFO - Database engine created successfully
+2026-02-22 07:41:32,846 - main - INFO - Database engine created successfully
+2026-02-22 07:43:23,950 - main - INFO - File uploaded: annual-enterprise-survey-2024-financial-year-provisional (1).csv, shape: (55620, 10)
+2026-02-22 07:43:24,558 - main - ERROR - Upload failed: (pyodbc.ProgrammingError) ('42S22', "[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'filename'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'data'. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Statement(s) could not be prepared. (8180)")
+[SQL: INSERT INTO raw_data (filename, data) VALUES (%s, %s)]
+[parameters: ('annual-enterprise-survey-2024-financial-year-provisional (1).csv', '[{"Year":2024,"Industry_aggregation_NZSIOC":"Level 1","Industry_code_NZSIOC":"99999","Industry_name_NZSIOC":"All industries","Units":"Dollars (millio ... (19541581 characters truncated) ... iable_category":"Financial ratios","Value":"46","Industry_code_ANZSIC06":"ANZSIC06 groups C111, C112, C113, C114, C115, C116, C117, C118, and C119"}]')]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-02-22 07:49:09,515 - main - INFO - Database engine created successfully
+2026-02-22 07:49:21,058 - main - INFO - Database engine created successfully
+2026-02-22 07:49:43,048 - main - ERROR - Upload error: 'Request' object has no attribute 'files'
+2026-02-22 07:51:47,101 - main - INFO - ✅ Database engine created successfully
+2026-02-22 07:52:07,796 - main - INFO - ✅ Database engine created successfully
+2026-02-22 07:52:17,350 - main - INFO - Login attempt: admin
+2026-02-22 07:52:24,922 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 07:52:25,042 - main - INFO - ✅ CSV loaded: annual-enterprise-survey-2024-financial-year-provisional (1).csv, shape: (55620, 10)
+2026-02-22 07:52:25,541 - main - ERROR - ❌ Upload error: (pyodbc.ProgrammingError) ('42S22', "[42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'filename'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid column name 'data'. (207); [42S22] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Statement(s) could not be prepared. (8180)")
+[SQL: INSERT INTO raw_data (filename, data) VALUES (%s, %s)]
+[parameters: ('annual-enterprise-survey-2024-financial-year-provisional (1).csv', '[{"Year":2024,"Industry_aggregation_NZSIOC":"Level 1","Industry_code_NZSIOC":"99999","Industry_name_NZSIOC":"All industries","Units":"Dollars (millio ... (19541581 characters truncated) ... iable_category":"Financial ratios","Value":"46","Industry_code_ANZSIC06":"ANZSIC06 groups C111, C112, C113, C114, C115, C116, C117, C118, and C119"}]')]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-02-22 08:05:27,410 - main - INFO - ✅ Database engine created successfully
+2026-02-22 08:07:58,847 - main - INFO - Login attempt: admin
+2026-02-22 08:08:11,095 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 08:08:11,262 - main - INFO - ✅ CSV loaded: annual-enterprise-survey-2024-financial-year-provisional (1).csv, shape: (55620, 10)
+2026-02-22 08:08:12,443 - main - INFO - ✅ Raw data stored in DB: annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 08:15:06,536 - main - INFO - ✅ Database engine created successfully
+2026-02-22 08:15:12,967 - main - INFO - ✅ Database engine created successfully
+2026-02-22 08:15:22,072 - main - INFO - Login attempt: admin
+2026-02-22 08:15:29,923 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 08:15:30,046 - main - INFO - ✅ CSV loaded: annual-enterprise-survey-2024-financial-year-provisional (1).csv, shape: (55620, 10)
+2026-02-22 08:15:31,081 - main - INFO - ✅ Raw data stored in DB: annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 08:26:30,609 - main - INFO - ✅ Database engine created successfully
+2026-02-22 08:27:06,158 - main - INFO - ✅ Database engine created successfully
+2026-02-22 08:27:17,262 - main - INFO - Login attempt: admin
+2026-02-22 08:27:25,185 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 08:27:25,285 - main - INFO - ✅ CSV loaded: annual-enterprise-survey-2024-financial-year-provisional (1).csv, shape: (55620, 10)
+2026-02-22 08:27:26,067 - main - INFO - ✅ Raw data stored in DB: annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 08:34:45,284 - main - INFO - ✅ Database engine created successfully
+2026-02-22 08:36:39,734 - main - INFO - ✅ Database engine created successfully
+2026-02-22 08:41:54,040 - __main__ - INFO - ✅ Database engine created successfully
+2026-02-22 08:43:50,117 - __main__ - INFO - ✅ Database engine created successfully
+2026-02-22 08:49:13,813 - __main__ - INFO - ✅ Database engine created successfully
+2026-02-22 08:56:20,223 - __main__ - INFO - ✅ Database engine created successfully
+2026-02-22 09:01:29,596 - main - INFO - ✅ Database engine created successfully
+2026-02-22 09:01:29,598 - main - INFO - Frontend path: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:01:29,598 - main - INFO - ✅ Frontend mounted from: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:06:54,080 - main - INFO - ✅ Database engine created successfully
+2026-02-22 09:06:54,081 - main - INFO - Frontend path: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:06:54,082 - main - INFO - ✅ Frontend mounted from: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:10:32,810 - __main__ - INFO - ✅ Database engine created successfully
+2026-02-22 09:10:32,811 - __main__ - INFO - Frontend path: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:10:32,812 - __main__ - INFO - ✅ Frontend mounted from: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:14:32,287 - main - INFO - ✅ Database engine created successfully
+2026-02-22 09:14:32,334 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:14:32,902 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 09:14:39,240 - main - INFO - ✅ Database engine created successfully
+2026-02-22 09:14:39,295 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:14:39,534 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 09:19:30,234 - main - ERROR - ❌ Preprocessing error: File not found: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\uploads\string
+2026-02-22 09:19:31,724 - main - ERROR - ❌ Preprocessing error: File not found: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\uploads\string
+2026-02-22 09:22:29,348 - main - INFO - ✅ Database engine created successfully
+2026-02-22 09:22:29,414 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:22:29,918 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 09:22:50,621 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 6bdc75e5_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 09:22:51,840 - main - INFO - ✅ File uploaded: 6bdc75e5_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 09:25:52,694 - main - INFO - ✅ Database engine created successfully
+2026-02-22 09:25:52,742 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:25:53,152 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 09:26:12,696 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 6bb3b1bb_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 09:26:14,079 - main - INFO - ✅ File uploaded: 6bb3b1bb_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 09:29:44,359 - main - INFO - ✅ Database engine created successfully
+2026-02-22 09:29:44,407 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 09:29:44,756 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 09:29:50,428 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 5ef12839_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 09:29:51,646 - main - INFO - ✅ File uploaded: 5ef12839_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 09:30:14,224 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 119fb15a_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 09:30:15,442 - main - INFO - ✅ File uploaded: 119fb15a_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 09:30:44,211 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 7f4fdedd_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 09:30:45,624 - main - INFO - ✅ File uploaded: 7f4fdedd_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 09:30:57,073 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 8e6bec2f_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 09:30:58,371 - main - INFO - ✅ File uploaded: 8e6bec2f_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 10:43:48,530 - main - INFO - ✅ Database engine created successfully
+2026-02-22 10:43:48,572 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 10:43:49,074 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 10:44:01,342 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> faa2f10e_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 10:44:05,857 - main - INFO - ✅ File uploaded: faa2f10e_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 10:44:30,797 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional (1).csv -> a4387c19_annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 10:44:35,427 - main - INFO - ✅ File uploaded: a4387c19_annual-enterprise-survey-2024-financial-year-provisional (1).csv ((55620, 10))
+2026-02-22 10:47:00,466 - main - INFO - ✅ Database engine created successfully
+2026-02-22 10:47:00,511 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 10:47:00,913 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 10:47:06,159 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional (1).csv -> 9f7150eb_annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 10:47:09,400 - main - INFO - ✅ File uploaded: 9f7150eb_annual-enterprise-survey-2024-financial-year-provisional (1).csv ((55620, 10))
+2026-02-22 10:49:48,476 - main - INFO - ✅ Database engine created successfully
+2026-02-22 10:49:48,518 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 10:49:48,864 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 10:49:59,803 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> e5281b48_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 10:50:00,698 - main - INFO - ✅ File uploaded: e5281b48_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 10:50:29,882 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 7244a8b6_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 10:50:30,753 - main - INFO - ✅ File uploaded: 7244a8b6_annual-enterprise-survey-2024-financial-year-provisional.csv ((55620, 10))
+2026-02-22 10:55:01,309 - main - INFO - ✅ Database engine created successfully
+2026-02-22 10:55:01,351 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 10:55:01,678 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 10:56:27,852 - main - INFO - ✅ Database engine created successfully
+2026-02-22 10:56:27,887 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 10:56:28,228 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 10:56:38,828 - main - INFO - 📊 Returning 14 raw + 1 processed datasets
+2026-02-22 10:56:53,851 - main - INFO - 📊 Returning 14 raw + 1 processed datasets
+2026-02-22 10:57:08,863 - main - INFO - 📊 Returning 14 raw + 1 processed datasets
+2026-02-22 10:57:13,420 - main - INFO - 📊 Returning 14 raw + 1 processed datasets
+2026-02-22 10:57:13,423 - main - INFO - 📊 Returning 14 raw + 1 processed datasets
+2026-02-22 10:57:13,425 - main - INFO - 📊 Returning 14 raw + 1 processed datasets
+2026-02-22 10:57:14,489 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional (1).csv -> 56032437_annual-enterprise-survey-2024-financial-year-provisional (1).csv
+2026-02-22 10:57:15,279 - main - INFO - ✅ File uploaded: 56032437_annual-enterprise-survey-2024-financial-year-provisional (1).csv (55620 rows, 10 cols)
+2026-02-22 10:57:15,292 - main - INFO - 📊 Returning 15 raw + 1 processed datasets
+2026-02-22 10:57:16,113 - main - INFO - 📊 Returning 15 raw + 1 processed datasets
+2026-02-22 10:57:23,860 - main - INFO - 📊 Returning 15 raw + 1 processed datasets
+2026-02-22 10:57:37,772 - main - INFO - ✅ Processed: processed_annual-enterprise-survey-2024-financial-year-provisional (1).csv ((55620, 10) -> (55620, 10))
+2026-02-22 10:57:37,788 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:57:38,865 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:57:53,864 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:08,867 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:13,404 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:13,408 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:13,411 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:17,653 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:19,213 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:20,166 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:20,380 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:21,728 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:21,948 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:23,859 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:38,857 - main - INFO - 📊 Returning 15 raw + 2 processed datasets
+2026-02-22 10:58:49,917 - main - INFO - ✅ Processed: processed_annual-enterprise-survey-2024-financial-year-provisional (1).csv ((55620, 10) -> (55620, 10))
+2026-02-22 10:58:49,925 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:58:53,853 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:08,853 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:13,406 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:13,411 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:13,415 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:23,873 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:31,158 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:32,337 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:32,562 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:39,399 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:40,483 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 10:59:54,401 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 11:00:09,398 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 11:00:24,402 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 11:01:13,419 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 11:02:13,412 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 11:03:13,411 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 11:04:13,412 - main - INFO - 📊 Returning 15 raw + 3 processed datasets
+2026-02-22 11:04:18,565 - main - INFO - ✅ Database engine created successfully
+2026-02-22 11:04:18,621 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 11:04:19,082 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 11:05:13,419 - main - INFO - 📊 Datasets: 15 raw + 3 processed
+2026-02-22 11:06:02,878 - main - INFO - ✅ Database engine created successfully
+2026-02-22 11:06:02,913 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 11:06:03,223 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 11:06:10,532 - main - INFO - 📊 Datasets: 15 raw + 3 processed
+2026-02-22 11:06:13,399 - main - INFO - 📊 Datasets: 15 raw + 3 processed
+2026-02-22 11:06:16,136 - main - INFO - 📤 Uploading: annual-enterprise-survey-2024-financial-year-provisional.csv -> 346e8f9e_annual-enterprise-survey-2024-financial-year-provisional.csv
+2026-02-22 11:06:16,971 - main - INFO - ✅ Uploaded: 346e8f9e_annual-enterprise-survey-2024-financial-year-provisional.csv (55620 rows)
+2026-02-22 11:06:16,981 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:06:20,556 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:06:31,401 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:06:41,399 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:06:51,410 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:07:01,398 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:07:11,416 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:07:13,396 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:07:21,402 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:07:45,752 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:07:50,553 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:08:00,571 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:08:11,405 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:08:13,410 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:08:21,407 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:08:30,561 - main - INFO - 📊 Datasets: 16 raw + 3 processed
+2026-02-22 11:08:32,775 - main - INFO - 📤 Uploading: access-to-telecommunication-systems-2018-census-csv.csv -> 6bf5f8c9_access-to-telecommunication-systems-2018-census-csv.csv
+2026-02-22 11:08:32,788 - main - INFO - ✅ Uploaded: 6bf5f8c9_access-to-telecommunication-systems-2018-census-csv.csv (9 rows)
+2026-02-22 11:08:32,801 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:08:40,563 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:08:50,567 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:09:00,555 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:09:04,398 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:09:05,645 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:09:10,570 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:09:13,408 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:09:20,578 - main - INFO - 📊 Datasets: 17 raw + 3 processed
+2026-02-22 11:09:23,277 - main - INFO - 📤 Uploading: age-single-years-2018-census-csv.csv -> 3714f5ca_age-single-years-2018-census-csv.csv
+2026-02-22 11:09:23,295 - main - INFO - ✅ Uploaded: 3714f5ca_age-single-years-2018-census-csv.csv (122 rows)
+2026-02-22 11:09:23,309 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:09:30,563 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:09:40,949 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:09:51,404 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:10:01,406 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:10:11,407 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:10:13,395 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:10:21,397 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:10:31,415 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:10:41,403 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:10:50,557 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:11:00,570 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:11:10,554 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:11:13,394 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:11:21,402 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:11:31,411 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:11:41,412 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:11:51,396 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:12:01,394 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:12:11,396 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:12:13,408 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:13:12,429 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:13:13,395 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:13:51,143 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:00,554 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:06,082 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:09,411 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:10,559 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:21,395 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:24,406 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:31,412 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:39,398 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:41,407 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:51,417 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:14:54,405 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:15:01,405 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:15:13,400 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:15:13,404 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:16:13,422 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:16:13,426 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:17:13,414 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:17:13,418 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:18:15,241 - main - INFO - ✅ Database engine created successfully
+2026-02-22 11:18:15,276 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 11:18:15,605 - main - INFO - ✅ ✅ DATABASE TABLES AUTO-CREATED! READY!
+2026-02-22 11:18:15,681 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:18:21,271 - main - INFO - 📊 Datasets: 18 raw + 3 processed
+2026-02-22 11:18:31,119 - main - INFO - 📤 Uploading: birthplace-2018-census-csv.csv -> 5b9542ba_birthplace-2018-census-csv.csv
+2026-02-22 11:18:31,145 - main - INFO - ✅ Uploaded: 5b9542ba_birthplace-2018-census-csv.csv (278 rows)
+2026-02-22 11:18:31,155 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:18:31,312 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:18:41,318 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:18:51,313 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:19:01,317 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:19:11,325 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:19:13,407 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:19:13,412 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:19:21,309 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:19:31,320 - main - INFO - 📊 Datasets: 19 raw + 3 processed
+2026-02-22 11:19:34,604 - main - INFO - 📤 Uploading: birthplace-2018-census-csv.csv -> fdb79d77_birthplace-2018-census-csv.csv
+2026-02-22 11:19:34,626 - main - INFO - ✅ Uploaded: fdb79d77_birthplace-2018-census-csv.csv (278 rows)
+2026-02-22 11:19:34,634 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:19:41,311 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:19:51,321 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:20:01,306 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:20:03,245 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:20:11,407 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:20:21,419 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:20:31,397 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:20:41,398 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:20:51,399 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:21:01,397 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:21:13,402 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:22:13,416 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:23:13,414 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:24:13,415 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:25:13,426 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:26:13,418 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:27:13,413 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:28:13,425 - main - INFO - 📊 Datasets: 20 raw + 3 processed
+2026-02-22 11:28:53,397 - main - INFO - ✅ Database engine created successfully
+2026-02-22 11:28:53,444 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 11:28:53,786 - main - INFO - ✅ DATABASE TABLES CREATED!
+2026-02-22 11:29:37,899 - main - INFO - ✅ Database engine created successfully
+2026-02-22 11:29:37,935 - main - INFO - ✅ Frontend mounted: C:\Users\Pavan\Documents\L-Drago\AnalystDataSystem\backend\app\../../frontend
+2026-02-22 11:29:38,266 - main - INFO - ✅ DATABASE TABLES CREATED!
+2026-02-22 11:29:52,735 - main - INFO - 📤 Uploading: birthplace-2018-census-csv.csv -> 990bd6f4_birthplace-2018-census-csv.csv
+2026-02-22 11:29:52,755 - main - INFO - ✅ Uploaded: 990bd6f4_birthplace-2018-census-csv.csv ((278, 4))
+2026-02-22 11:30:23,052 - main - INFO - 🔄 Preprocessing: fdb79d77_birthplace-2018-census-csv.csv
+2026-02-22 11:30:23,055 - main - INFO - 📊 Original shape: (278, 4)
+2026-02-22 11:30:23,057 - main - INFO - ✅ Duplicates removed: 0 rows
+2026-02-22 11:30:23,062 - main - INFO - ✅ Outliers removed: 78 rows
+2026-02-22 11:30:23,076 - main - INFO - ✅ Preprocessing complete: processed_fdb79d77_birthplace-2018-census-csv.csv ((278, 4) -> (200, 4))
